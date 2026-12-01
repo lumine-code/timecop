@@ -1,6 +1,5 @@
 /** @jsx etch.dom */
 const _ = require("@lumine-code/underscore-plus");
-const dedent = require("dedent");
 const etch = require("@lumine-code/etch");
 const { CompositeDisposable } = require("lumine");
 const CachePanelView = require("./cache-panel-view");
@@ -100,10 +99,9 @@ module.exports = class TimecopView {
       }));
     const { time, count, packages } = this.getSlowPackages(loaded, "loadTime");
     this.refs.packageLoadingPanel.addPackages(packages, "loadTime");
-    this.refs.packageLoadingPanel.refs.summary.textContent = dedent`
-      Loaded ${count} packages in ${time}ms.
-      ${_.pluralize(packages.length, "package")} took longer than 5ms to load.
-    `;
+    this.refs.packageLoadingPanel.refs.summary.textContent =
+      `Loaded ${count} packages in ${time}ms.\n` +
+      `${_.pluralize(packages.length, "package")} took longer than 5ms to load.`;
   }
 
   showActivePackages() {
@@ -114,10 +112,9 @@ module.exports = class TimecopView {
     const batchTime = lumine.packages.initialPackagesActivationTime;
     const totalTime = batchTime == null ? time : normalizeDuration(batchTime);
     this.refs.packageActivationPanel.addPackages(packages, "activateTime");
-    this.refs.packageActivationPanel.refs.summary.textContent = dedent`
-      Activated ${count} packages in ${totalTime}ms.
-      ${_.pluralize(packages.length, "package")} took longer than 5ms to activate.\
-    `;
+    this.refs.packageActivationPanel.refs.summary.textContent =
+      `Activated ${count} packages in ${totalTime}ms.\n` +
+      `${_.pluralize(packages.length, "package")} took longer than 5ms to activate.`;
   }
 
   showLoadedThemes() {
@@ -126,10 +123,9 @@ module.exports = class TimecopView {
       "loadTime",
     );
     this.refs.themeLoadingPanel.addPackages(packages, "loadTime");
-    this.refs.themeLoadingPanel.refs.summary.textContent = dedent`
-      Loaded ${count} themes in ${time}ms.
-      ${_.pluralize(packages.length, "theme")} took longer than 5ms to load.\
-    `;
+    this.refs.themeLoadingPanel.refs.summary.textContent =
+      `Loaded ${count} themes in ${time}ms.\n` +
+      `${_.pluralize(packages.length, "theme")} took longer than 5ms to load.`;
   }
 
   showActiveThemes() {
@@ -138,10 +134,9 @@ module.exports = class TimecopView {
       "activateTime",
     );
     this.refs.themeActivationPanel.addPackages(packages, "activateTime");
-    this.refs.themeActivationPanel.refs.summary.textContent = dedent`
-      Activated ${count} themes in ${time}ms.
-      ${_.pluralize(packages.length, "theme")} took longer than 5ms to activate.\
-    `;
+    this.refs.themeActivationPanel.refs.summary.textContent =
+      `Activated ${count} themes in ${time}ms.\n` +
+      `${_.pluralize(packages.length, "theme")} took longer than 5ms to activate.`;
   }
 
   getSlowPackages(packages, timeKey) {

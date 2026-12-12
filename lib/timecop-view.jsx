@@ -8,12 +8,14 @@ const normalizeDuration = require("./timing");
 const WindowPanelView = require("./window-panel-view");
 
 module.exports = class TimecopView {
+  static singletonKey = "timecop:main";
+
   canCopy() {
     return false;
   }
 
   getSingletonKey() {
-    return "timecop:main";
+    return TimecopView.singletonKey;
   }
 
   constructor({ uri }) {

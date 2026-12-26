@@ -1,5 +1,4 @@
 /** @jsx etch.dom */
-const path = require("path");
 const etch = require("@lumine-code/etch");
 
 module.exports = class CachePanelView {
@@ -39,24 +38,12 @@ module.exports = class CachePanelView {
   }
 
   populate() {
-    const compileCacheStats = this.getCompileCacheStats();
-    if (compileCacheStats) {
-      this.refs.babelCompileCount.classList.add("highlight-info");
-      this.refs.babelCompileCount.textContent =
-        (compileCacheStats[".js"]?.misses ?? 0) + (compileCacheStats[".jsx"]?.misses ?? 0);
-      this.refs.typescriptCompileCount.classList.add("highlight-info");
-      this.refs.typescriptCompileCount.textContent =
-        (compileCacheStats[".ts"]?.misses ?? 0) + (compileCacheStats[".tsx"]?.misses ?? 0);
-    }
-  }
-
-  getCompileCacheStats() {
-    try {
-      return require(
-        path.join(lumine.application.getResourcePath(), "src", "compile-cache"),
-      ).getCacheStats();
-    } catch {
-      return null;
-    }
+    const stats = lumine.runtime.getCompileCacheStats();
+    this.refs.babelCompileCount.classList.add("highlight-info");
+    this.refs.babelCompileCount.textContent =
+      (stats[".js"]?.misses ?? 0) + (stats[".jsx"]?.misses ?? 0);
+    this.refs.typescriptCompileCount.classList.add("highlight-info");
+    this.refs.typescriptCompileCount.textContent =
+      (stats[".ts"]?.misses ?? 0) + (stats[".tsx"]?.misses ?? 0);
   }
 };

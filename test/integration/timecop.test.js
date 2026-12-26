@@ -1,15 +1,11 @@
 const { describe, beforeEach, afterEach, it } = require("node:test");
 const assert = require("node:assert/strict");
-const path = require("path");
-const CompileCache = require(
-  path.join(lumine.application.getResourcePath(), "src", "compile-cache"),
-);
 
 describe("Timecop", () => {
   beforeEach(async (t) => {
     t.mock.method(
-      CompileCache,
-      "getCacheStats",
+      lumine.runtime,
+      "getCompileCacheStats",
       globalThis.mockResult.value({
         ".js": { hits: 3, misses: 4 },
         ".ts": { hits: 5, misses: 6 },

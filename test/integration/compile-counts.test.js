@@ -24,25 +24,30 @@ describe("Timecop compile-cache extension counts", () => {
     const directory = fs.realpathSync.native(
       fs.mkdtempSync(path.join(os.tmpdir(), "timecop-compile-")),
     );
-    const compiler = require(path.join(lumine.application.getResourcePath(), "src/compile-cache"));
-    const previousCache = compiler.getCacheDirectory();
     const main = (await lumine.packages.activatePackage("timecop")).mainModule;
     const view = main.createTimecopView({ uri: "lumine://timecop" });
     try {
-      compiler.resetCacheStats();
+      const before = lumine.runtime.getCompileCacheStats();
       for (const extension of ["jsx", "tsx"]) {
         const file = path.join(directory, `${randomUUID()}.${extension}`);
-        fs.writeFileSync(file, "const tree = <div />;");
-        compiler.addPathToCache(file, path.join(directory, "cache-home"));
+        fs.writeFileSync(file, `module.exports = () => <div>${randomUUID()}</div>;`);
+        assert.equal(typeof require(file), "function");
+        delete require.cache[file];
       }
-      const stats = compiler.getCacheStats();
-      assert.equal(stats[".jsx"].misses, 1);
-      assert.equal(stats[".tsx"].misses, 1);
+      const stats = lumine.runtime.getCompileCacheStats();
+      assert.equal(stats[".jsx"].misses, before[".jsx"].misses + 1);
+      assert.equal(stats[".tsx"].misses, before[".tsx"].misses + 1);
       view.refs.cacheLoadingPanel.populate();
-      assert.equal(view.refs.cacheLoadingPanel.refs.babelCompileCount.textContent, "1");
-      assert.equal(view.refs.cacheLoadingPanel.refs.typescriptCompileCount.textContent, "1");
+      const { babelCompileCount, typescriptCompileCount } = view.refs.cacheLoadingPanel.refs;
+      assert.equal(
+        babelCompileCount.textContent,
+        String(stats[".js"].misses + stats[".jsx"].misses),
+      );
+      assert.equal(
+        typescriptCompileCount.textContent,
+        String(stats[".ts"].misses + stats[".tsx"].misses),
+      );
     } finally {
-      compiler.setCacheDirectory(previousCache);
       await view.destroy();
       await lumine.packages.deactivatePackage("timecop");
       removeFixture(directory);

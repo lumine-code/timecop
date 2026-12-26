@@ -88,10 +88,7 @@ describe("Timecop", () => {
         lumine.keymaps.handleKeyboardEvent(key);
         assert.equal(key.defaultPrevented, true);
         assert.ok(element.scrollTop > 0);
-        assert.deepEqual(
-          reveal.mock.calls.map((call) => call.arguments),
-          [[element]],
-        );
+        assert.deepEqual(globalThis.callArgs(reveal), [[element]]);
       } finally {
         filler.remove();
         if (style === null) element.removeAttribute("style");
@@ -239,10 +236,7 @@ describe("Timecop", () => {
 
       const open = t.mock.method(lumine.workspace, "open", () => {});
       rows[2].querySelector("a.package").dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      assert.deepEqual(
-        open.mock.calls.map((call) => call.arguments),
-        [["lumine://config/packages/slow-initializing"]],
-      );
+      assert.deepEqual(globalThis.callArgs(open), [["lumine://config/packages/slow-initializing"]]);
     });
   });
 

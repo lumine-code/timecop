@@ -10,9 +10,7 @@ describe("Timecop", () => {
     t.mock.method(
       CompileCache,
       "getCacheStats",
-      ((value) => () => {
-        return value;
-      })({
+      globalThis.mockResult.value({
         ".js": { hits: 3, misses: 4 },
         ".ts": { hits: 5, misses: 6 },
       }),
@@ -65,6 +63,16 @@ describe("Timecop", () => {
 
       assert.doesNotMatch(loadingPanel.element.textContent, /slow-activating-package/);
       assert.doesNotMatch(loadingPanel.element.textContent, /fast-package/);
+    });
+
+    it("uses the slow theme count for the loading and activation labels", (t) => {
+      const theme = new FakePackage({ name: "example-theme", loadTime: 6, activateTime: 0 });
+      t.mock.method(lumine.themes, "getLoadedThemes", () => [theme]);
+      t.mock.method(lumine.themes, "getActiveThemes", () => [theme]);
+      timecopView.showLoadedThemes();
+      timecopView.showActiveThemes();
+      assert.match(timecopView.refs.themeLoadingPanel.refs.summary.textContent, /1 theme took/);
+      assert.match(timecopView.refs.themeActivationPanel.refs.summary.textContent, /0 themes took/);
     });
 
     it("reports readonly keyboard navigation while timing updates stay quiet", (t) => {
@@ -136,9 +144,7 @@ describe("Timecop", () => {
 
     it("does not let a missing package timing poison the activation total", () => {
       lumine.packages.getActivePackages.mock.mockImplementation(
-        ((value) => () => {
-          return value;
-        })([new FakePackage({ name: "unmeasured-package", loadTime: 1 })]),
+        globalThis.mockResult.value([new FakePackage({ name: "unmeasured-package", loadTime: 1 })]),
       );
 
       timecopView.showActivePackages();

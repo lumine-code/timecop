@@ -1,10 +1,12 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("Timecop theme integration and layout", () => {
   let view;
 
   beforeEach(async () => {
     const main = (await lumine.packages.activatePackage("timecop")).mainModule;
     view = main.createTimecopView({ uri: "lumine://timecop" });
-    jasmine.attachToDOM(view.element);
+    globalThis.attachToDOM(view.element);
     view.element.style.cssText = `
       width: 720px;
       --text-color: rgb(210, 220, 230);
@@ -22,15 +24,18 @@ describe("Timecop theme integration and layout", () => {
   });
 
   it("uses UI surfaces even when the syntax palette has the opposite brightness", () => {
-    expect(getComputedStyle(view.element).color).toBe("rgb(210, 220, 230)");
-    expect(getComputedStyle(view.element).backgroundColor).toBe("rgb(15, 20, 25)");
-    expect(getComputedStyle(view.element.querySelector(".inset-panel")).backgroundColor).toBe(
+    assert.equal(getComputedStyle(view.element).color, "rgb(210, 220, 230)");
+    assert.equal(getComputedStyle(view.element).backgroundColor, "rgb(15, 20, 25)");
+    assert.equal(
+      getComputedStyle(view.element.querySelector(".inset-panel")).backgroundColor,
       "rgb(25, 30, 35)",
     );
-    expect(getComputedStyle(view.element.querySelector(".panel-heading")).backgroundColor).toBe(
+    assert.equal(
+      getComputedStyle(view.element.querySelector(".panel-heading")).backgroundColor,
       "rgb(20, 25, 30)",
     );
-    expect(getComputedStyle(view.refs.packageLoadingPanel.refs.summary).color).toBe(
+    assert.equal(
+      getComputedStyle(view.refs.packageLoadingPanel.refs.summary).color,
       "rgb(210, 220, 230)",
     );
   });
@@ -46,15 +51,16 @@ describe("Timecop theme integration and layout", () => {
         "loadTime",
       );
       for (const element of view.element.querySelectorAll(".panels,.inset-panel,.list-item")) {
-        expect(element.scrollWidth)
-          .withContext(`${element.className} at ${width}px`)
-          .toBeLessThanOrEqual(element.clientWidth + 1);
+        assert.ok(
+          element.scrollWidth <= element.clientWidth + 1,
+          `${element.className} at ${width}px`,
+        );
       }
       const cards = [...view.element.querySelectorAll(".panels:last-child > .package-panel")];
       const columns = new Set(cards.map((card) => card.getBoundingClientRect().left));
-      if (width === 320) expect(columns.size).toBe(1);
-      if (width === 720) expect(columns.size).toBe(2);
-      if (width === 1400) expect(columns.size).toBe(4);
+      if (width === 320) assert.equal(columns.size, 1);
+      if (width === 720) assert.equal(columns.size, 2);
+      if (width === 1400) assert.equal(columns.size, 4);
     });
   }
 });

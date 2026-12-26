@@ -1,14 +1,22 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 const path = require("path");
 const CompileCache = require(
   path.join(lumine.application.getResourcePath(), "src", "compile-cache"),
 );
 
 describe("Timecop", () => {
-  beforeEach(async () => {
-    spyOn(CompileCache, "getCacheStats").and.returnValue({
-      ".js": { hits: 3, misses: 4 },
-      ".ts": { hits: 5, misses: 6 },
-    });
+  beforeEach(async (t) => {
+    t.mock.method(
+      CompileCache,
+      "getCacheStats",
+      ((value) => () => {
+        return value;
+      })({
+        ".js": { hits: 3, misses: 4 },
+        ".ts": { hits: 5, misses: 6 },
+      }),
+    );
 
     await lumine.packages.activatePackage("timecop");
   });
@@ -16,7 +24,7 @@ describe("Timecop", () => {
   describe("the Timecop view", () => {
     let timecopView = null;
 
-    beforeEach(async () => {
+    beforeEach(async (t) => {
       const packages = [
         new FakePackage({
           name: "slow-activating-package-1",
@@ -40,31 +48,31 @@ describe("Timecop", () => {
         }),
       ];
 
-      spyOn(lumine.packages, "getLoadedPackages").and.returnValue(packages);
-      spyOn(lumine.packages, "getActivePackages").and.returnValue(packages);
-      spyOn(lumine.packages, "hasLoadedInitialPackages").and.returnValue(true);
-      spyOn(lumine.packages, "hasActivatedInitialPackages").and.returnValue(true);
+      t.mock.method(lumine.packages, "getLoadedPackages", () => packages);
+      t.mock.method(lumine.packages, "getActivePackages", () => packages);
+      t.mock.method(lumine.packages, "hasLoadedInitialPackages", () => true);
+      t.mock.method(lumine.packages, "hasActivatedInitialPackages", () => true);
 
       timecopView = await lumine.workspace.open("lumine://timecop");
     });
 
-    afterEach(() => jasmine.unspy(lumine.packages, "getLoadedPackages"));
+    afterEach(() => lumine.packages.getLoadedPackages.mock.restore());
 
     it("shows the packages that loaded slowly", () => {
       const loadingPanel = timecopView.refs.packageLoadingPanel;
-      expect(loadingPanel.element.textContent).toMatch(/1 package took longer than 5ms to load/);
-      expect(loadingPanel.element.textContent).toMatch(/slow-loading-package/);
+      assert.match(loadingPanel.element.textContent, /1 package took longer than 5ms to load/);
+      assert.match(loadingPanel.element.textContent, /slow-loading-package/);
 
-      expect(loadingPanel.element.textContent).not.toMatch(/slow-activating-package/);
-      expect(loadingPanel.element.textContent).not.toMatch(/fast-package/);
+      assert.doesNotMatch(loadingPanel.element.textContent, /slow-activating-package/);
+      assert.doesNotMatch(loadingPanel.element.textContent, /fast-package/);
     });
 
-    it("reports readonly keyboard navigation while timing updates stay quiet", () => {
-      jasmine.attachToDOM(lumine.workspace.getElement());
+    it("reports readonly keyboard navigation while timing updates stay quiet", (t) => {
+      globalThis.attachToDOM(lumine.workspace.getElement());
       const element = timecopView.element;
-      const reveal = spyOn(lumine.scrollbars, "reveal");
+      const reveal = t.mock.method(lumine.scrollbars, "reveal", () => {});
       timecopView.populateLoadingViews();
-      expect(reveal).not.toHaveBeenCalled();
+      assert.equal(reveal.mock.callCount(), 0);
       const filler = document.createElement("div");
       filler.style.minHeight = "1200px";
       element.append(filler);
@@ -78,9 +86,12 @@ describe("Timecop", () => {
         const key = new KeyboardEvent("keydown", { key: "ArrowDown", cancelable: true });
         Object.defineProperty(key, "target", { value: element });
         lumine.keymaps.handleKeyboardEvent(key);
-        expect(key.defaultPrevented).toBeTrue();
-        expect(element.scrollTop).toBeGreaterThan(0);
-        expect(reveal).toHaveBeenCalledOnceWith(element);
+        assert.equal(key.defaultPrevented, true);
+        assert.ok(element.scrollTop > 0);
+        assert.deepEqual(
+          reveal.mock.calls.map((call) => call.arguments),
+          [[element]],
+        );
       } finally {
         filler.remove();
         if (style === null) element.removeAttribute("style");
@@ -90,28 +101,29 @@ describe("Timecop", () => {
 
     it("releases its navigation binding with the pane item", async () => {
       const element = timecopView.element;
-      expect(lumine.scrollbars.navigationBindings.has(element)).toBeTrue();
+      assert.equal(lumine.scrollbars.navigationBindings.has(element), true);
       await lumine.workspace.paneForItem(timecopView).destroyItem(timecopView, true);
-      expect(lumine.scrollbars.navigationBindings.has(element)).toBeFalse();
+      assert.equal(lumine.scrollbars.navigationBindings.has(element), false);
     });
 
     it("shows the packages that activated slowly", () => {
       const activationPanel = timecopView.refs.packageActivationPanel;
-      expect(activationPanel.element.textContent).toMatch(
+      assert.match(
+        activationPanel.element.textContent,
         /2 packages took longer than 5ms to activate/,
       );
-      expect(activationPanel.element.textContent).toMatch(/slow-activating-package-1/);
-      expect(activationPanel.element.textContent).toMatch(/slow-activating-package-2/);
+      assert.match(activationPanel.element.textContent, /slow-activating-package-1/);
+      assert.match(activationPanel.element.textContent, /slow-activating-package-2/);
 
-      expect(activationPanel.element.textContent).not.toMatch(/slow-loading-package/);
-      expect(activationPanel.element.textContent).not.toMatch(/fast-package/);
+      assert.doesNotMatch(activationPanel.element.textContent, /slow-loading-package/);
+      assert.doesNotMatch(activationPanel.element.textContent, /fast-package/);
     });
 
     it("shows how many files were transpiled from each language", () => {
       const cachePanel = timecopView.refs.cacheLoadingPanel;
 
-      expect(cachePanel.element.textContent).toMatch(/JavaScript files compiled\s*4/);
-      expect(cachePanel.element.textContent).toMatch(/Typescript files compiled\s*6/);
+      assert.match(cachePanel.element.textContent, /JavaScript files compiled\s*4/);
+      assert.match(cachePanel.element.textContent, /Typescript files compiled\s*6/);
     });
 
     it("uses the wall time of the initial activation batch for its total", () => {
@@ -119,21 +131,25 @@ describe("Timecop", () => {
 
       timecopView.showActivePackages();
 
-      expect(timecopView.refs.packageActivationPanel.refs.summary.textContent).toContain(
-        "in 42ms.",
+      assert.ok(
+        timecopView.refs.packageActivationPanel.refs.summary.textContent.includes("in 42ms."),
       );
       lumine.packages.initialPackagesActivationTime = null;
     });
 
     it("does not let a missing package timing poison the activation total", () => {
-      lumine.packages.getActivePackages.and.returnValue([
-        new FakePackage({ name: "unmeasured-package", loadTime: 1 }),
-      ]);
+      lumine.packages.getActivePackages.mock.mockImplementation(
+        ((value) => () => {
+          return value;
+        })([new FakePackage({ name: "unmeasured-package", loadTime: 1 })]),
+      );
 
       timecopView.showActivePackages();
 
-      expect(timecopView.refs.packageActivationPanel.refs.summary.textContent).toContain("in 0ms.");
-      expect(timecopView.refs.packageActivationPanel.refs.summary.textContent).not.toContain("NaN");
+      assert.ok(
+        timecopView.refs.packageActivationPanel.refs.summary.textContent.includes("in 0ms."),
+      );
+      assert.ok(!timecopView.refs.packageActivationPanel.refs.summary.textContent.includes("NaN"));
     });
 
     it("does not render a non-finite timing in a package row", () => {
@@ -142,22 +158,22 @@ describe("Timecop", () => {
         "activateTime",
       );
 
-      expect(timecopView.refs.packageActivationPanel.element.textContent).toContain(
-        "invalid-package",
+      assert.ok(
+        timecopView.refs.packageActivationPanel.element.textContent.includes("invalid-package"),
       );
-      expect(timecopView.refs.packageActivationPanel.element.textContent).toContain("0ms");
-      expect(timecopView.refs.packageActivationPanel.element.textContent).not.toContain("NaN");
+      assert.ok(timecopView.refs.packageActivationPanel.element.textContent.includes("0ms"));
+      assert.ok(!timecopView.refs.packageActivationPanel.element.textContent.includes("NaN"));
     });
 
     it("closes its old-generation pane item on deactivation", async () => {
       await lumine.packages.deactivatePackage("timecop");
 
-      expect(lumine.workspace.paneForItem(timecopView)).toBeUndefined();
+      assert.equal(lumine.workspace.paneForItem(timecopView), undefined);
     });
   });
 
   describe("the loading bootstrap report", () => {
-    it("includes main-module loading and initialization without replacing raw timings", async () => {
+    it("includes main-module loading and initialization without replacing raw timings", async (t) => {
       const packages = [
         new FakePackage({ name: "slow-initializing", loadTime: 1, initializeTime: 5 }),
         new FakePackage({
@@ -188,39 +204,45 @@ describe("Timecop", () => {
         mainModuleLoadTime,
         initializeTime,
       }));
-      spyOn(lumine.packages, "getLoadedPackages").and.returnValue(packages);
-      spyOn(lumine.packages, "hasLoadedInitialPackages").and.returnValue(true);
+      t.mock.method(lumine.packages, "getLoadedPackages", () => packages);
+      t.mock.method(lumine.packages, "hasLoadedInitialPackages", () => true);
       const view = await lumine.workspace.open("lumine://timecop");
       const panel = view.refs.packageLoadingPanel;
       const rows = [...panel.refs.list.children];
 
-      expect(panel.refs.summary.textContent).toContain("Loaded 8 packages in 40ms.");
-      expect(panel.refs.summary.textContent).toContain("5 packages took longer than 5ms to load.");
-      expect(rows.map((row) => row.querySelector("a.package").textContent)).toEqual([
-        "main-module-only",
-        "initializing-only",
-        "slow-initializing",
-        "slow-main-loading",
-        "loading-only",
-      ]);
-      expect(rows.map((row) => row.lastElementChild.textContent)).toEqual([
-        "8ms",
-        "7ms",
-        "6ms",
-        "6ms",
-        "6ms",
-      ]);
-      expect(
+      assert.ok(panel.refs.summary.textContent.includes("Loaded 8 packages in 40ms."));
+      assert.ok(
+        panel.refs.summary.textContent.includes("5 packages took longer than 5ms to load."),
+      );
+      assert.deepEqual(
+        rows.map((row) => row.querySelector("a.package").textContent),
+        [
+          "main-module-only",
+          "initializing-only",
+          "slow-initializing",
+          "slow-main-loading",
+          "loading-only",
+        ],
+      );
+      assert.deepEqual(
+        rows.map((row) => row.lastElementChild.textContent),
+        ["8ms", "7ms", "6ms", "6ms", "6ms"],
+      );
+      assert.deepEqual(
         packages.map(({ loadTime, mainModuleLoadTime, initializeTime }) => ({
           loadTime,
           mainModuleLoadTime,
           initializeTime,
         })),
-      ).toEqual(rawTimings);
+        rawTimings,
+      );
 
-      const open = spyOn(lumine.workspace, "open");
+      const open = t.mock.method(lumine.workspace, "open", () => {});
       rows[2].querySelector("a.package").dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      expect(open).toHaveBeenCalledOnceWith("lumine://config/packages/slow-initializing");
+      assert.deepEqual(
+        open.mock.calls.map((call) => call.arguments),
+        [["lumine://config/packages/slow-initializing"]],
+      );
     });
   });
 
@@ -245,19 +267,19 @@ describe("Timecop", () => {
       // A view restored into a window is built while that window is still
       // loading, so the load time does not exist yet.
       const windowPanel = await openWindowPanel();
-      expect(windowPanel.refs.windowLoadTime.textContent).toMatch(/Loading/);
+      assert.match(windowPanel.refs.windowLoadTime.textContent, /Loading/);
 
       lumine.setWindowLoadTime(1234);
       await lumine.window.whenLoaded();
-      expect(windowPanel.refs.windowLoadTime.textContent).toBe("1234ms");
-      expect(windowPanel.refs.windowLoadTime.classList.contains("highlight-error")).toBe(true);
+      assert.equal(windowPanel.refs.windowLoadTime.textContent, "1234ms");
+      assert.equal(windowPanel.refs.windowLoadTime.classList.contains("highlight-error"), true);
     });
 
     it("shows the timings straight away once the window has loaded", async () => {
       lumine.setWindowLoadTime(500);
       const windowPanel = await openWindowPanel();
-      expect(windowPanel.refs.windowLoadTime.textContent).toBe("500ms");
-      expect(windowPanel.refs.windowLoadTime.classList.contains("highlight-info")).toBe(true);
+      assert.equal(windowPanel.refs.windowLoadTime.textContent, "500ms");
+      assert.equal(windowPanel.refs.windowLoadTime.classList.contains("highlight-info"), true);
     });
 
     it("does not render a non-finite window timing", async () => {
@@ -265,15 +287,15 @@ describe("Timecop", () => {
       lumine.setWindowLoadTime(Number.NaN);
       await lumine.window.whenLoaded();
 
-      expect(windowPanel.refs.windowLoadTime.textContent).toBe("0ms");
-      expect(windowPanel.refs.windowLoadTime.textContent).not.toContain("NaN");
+      assert.equal(windowPanel.refs.windowLoadTime.textContent, "0ms");
+      assert.ok(!windowPanel.refs.windowLoadTime.textContent.includes("NaN"));
     });
 
     it("hides the deserialize timings for a project that was not previously opened", async () => {
       const windowPanel = await openWindowPanel();
       lumine.setWindowLoadTime(500);
       await lumine.window.whenLoaded();
-      expect(windowPanel.refs.deserializeTimings.style.display).toBe("none");
+      assert.equal(windowPanel.refs.deserializeTimings.style.display, "none");
     });
 
     it("shows the deserialize timings for a project that was previously opened", async () => {
@@ -282,9 +304,9 @@ describe("Timecop", () => {
       const windowPanel = await openWindowPanel();
       lumine.setWindowLoadTime(500);
       await lumine.window.whenLoaded();
-      expect(windowPanel.refs.deserializeTimings.style.display).toBe("");
-      expect(windowPanel.refs.projectLoadTime.textContent).toBe("20ms");
-      expect(windowPanel.refs.workspaceLoadTime.textContent).toBe("30ms");
+      assert.equal(windowPanel.refs.deserializeTimings.style.display, "");
+      assert.equal(windowPanel.refs.projectLoadTime.textContent, "20ms");
+      assert.equal(windowPanel.refs.workspaceLoadTime.textContent, "30ms");
     });
 
     it("does not render non-finite deserialize timings", async () => {
@@ -294,9 +316,9 @@ describe("Timecop", () => {
       lumine.setWindowLoadTime(500);
       await lumine.window.whenLoaded();
 
-      expect(windowPanel.refs.projectLoadTime.textContent).toBe("0ms");
-      expect(windowPanel.refs.workspaceLoadTime.textContent).toBe("0ms");
-      expect(windowPanel.refs.deserializeTimings.textContent).not.toContain("NaN");
+      assert.equal(windowPanel.refs.projectLoadTime.textContent, "0ms");
+      assert.equal(windowPanel.refs.workspaceLoadTime.textContent, "0ms");
+      assert.ok(!windowPanel.refs.deserializeTimings.textContent.includes("NaN"));
     });
   });
 });

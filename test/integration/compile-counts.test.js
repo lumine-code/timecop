@@ -1,3 +1,5 @@
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -34,11 +36,11 @@ describe("Timecop compile-cache extension counts", () => {
         compiler.addPathToCache(file, path.join(directory, "cache-home"));
       }
       const stats = compiler.getCacheStats();
-      expect(stats[".jsx"].misses).toBe(1);
-      expect(stats[".tsx"].misses).toBe(1);
+      assert.equal(stats[".jsx"].misses, 1);
+      assert.equal(stats[".tsx"].misses, 1);
       view.refs.cacheLoadingPanel.populate();
-      expect(view.refs.cacheLoadingPanel.refs.babelCompileCount.textContent).toBe("1");
-      expect(view.refs.cacheLoadingPanel.refs.typescriptCompileCount.textContent).toBe("1");
+      assert.equal(view.refs.cacheLoadingPanel.refs.babelCompileCount.textContent, "1");
+      assert.equal(view.refs.cacheLoadingPanel.refs.typescriptCompileCount.textContent, "1");
     } finally {
       compiler.setCacheDirectory(previousCache);
       await view.destroy();

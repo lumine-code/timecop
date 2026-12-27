@@ -124,7 +124,23 @@ describe("Timecop", () => {
       const cachePanel = timecopView.refs.cacheLoadingPanel;
 
       assert.match(cachePanel.element.textContent, /JavaScript files compiled\s*4/);
-      assert.match(cachePanel.element.textContent, /Typescript files compiled\s*6/);
+      assert.match(cachePanel.element.textContent, /TypeScript files compiled\s*6/);
+      assert.equal(cachePanel.refs.javascriptHits.textContent, "3");
+      assert.equal(cachePanel.refs.typescriptHits.textContent, "5");
+    });
+
+    it("keeps module analysis counts separate from Babel and V8 availability", () => {
+      const panel = timecopView.refs.cacheLoadingPanel;
+      panel.populate({ analysisHits: 41, analysisMisses: 0, v8Enabled: false });
+      assert.equal(panel.refs.analysisHits.textContent, "41");
+      assert.equal(panel.refs.analysisMisses.textContent, "0");
+      assert.equal(panel.refs.analysisMisses.parentElement.hidden, false);
+      assert.equal(panel.refs.v8Enabled.textContent, "Disabled");
+      assert.equal(panel.refs.babelCompileCount.textContent, "4");
+      panel.populate(null);
+      assert.equal(panel.refs.analysisHits.parentElement.hidden, true);
+      assert.equal(panel.refs.v8Enabled.parentElement.hidden, true);
+      assert.equal(panel.refs.babelCompileCount.parentElement.hidden, false);
     });
 
     it("uses the wall time of the initial activation batch for its total", () => {
@@ -146,7 +162,9 @@ describe("Timecop", () => {
       timecopView.showActivePackages();
 
       assert.ok(
-        timecopView.refs.packageActivationPanel.refs.summary.textContent.includes("in 0ms."),
+        timecopView.refs.packageActivationPanel.refs.summary.textContent.includes(
+          "Activation times total 0ms across 1 package.",
+        ),
       );
       assert.ok(!timecopView.refs.packageActivationPanel.refs.summary.textContent.includes("NaN"));
     });
@@ -209,7 +227,9 @@ describe("Timecop", () => {
       const panel = view.refs.packageLoadingPanel;
       const rows = [...panel.refs.list.children];
 
-      assert.ok(panel.refs.summary.textContent.includes("Loaded 8 packages in 40ms."));
+      assert.ok(
+        panel.refs.summary.textContent.includes("Load times total 40ms across 8 packages."),
+      );
       assert.ok(
         panel.refs.summary.textContent.includes("5 packages took longer than 5ms to load."),
       );
@@ -276,6 +296,35 @@ describe("Timecop", () => {
       const windowPanel = await openWindowPanel();
       assert.equal(windowPanel.refs.windowLoadTime.textContent, "500ms");
       assert.equal(windowPanel.refs.windowLoadTime.classList.contains("highlight-info"), true);
+    });
+
+    it("reports measured phases without adding subsets or overlapping durations", async () => {
+      const panel = await openWindowPanel();
+      panel.populate({
+        shellLoadTime: 112,
+        windowLoadTime: 400,
+        coreLoad: 75,
+        packageLoad: 130,
+        packageDiscovery: 0,
+        packageActivation: 180,
+        packageActivationSync: 67,
+        restore: 129,
+      });
+      assert.equal(panel.refs.windowLoadTime.textContent, "400ms");
+      assert.equal(panel.refs.coreLoad.textContent, "75ms");
+      assert.equal(panel.refs.packageLoad.textContent, "130ms");
+      assert.equal(panel.refs.packageDiscovery.textContent, "0ms");
+      assert.equal(panel.refs.packageDiscovery.parentElement.hidden, false);
+      assert.equal(panel.refs.packageActivation.textContent, "180ms");
+      assert.equal(panel.refs.packageActivationSync.textContent, "67ms");
+      assert.equal(panel.refs.restore.textContent, "129ms");
+      assert.equal(panel.refs.overlap.hidden, false);
+      panel.populatePhases({ packageActivation: null, packageActivationSync: 67 });
+      assert.equal(panel.refs.packageActivation.parentElement.hidden, true);
+      assert.equal(panel.refs.packageActivationSync.parentElement.hidden, true);
+      assert.equal(panel.refs.overlap.hidden, true);
+      panel.populatePhases(null);
+      assert.equal(panel.refs.phases.hidden, true);
     });
 
     it("does not render a non-finite window timing", async () => {

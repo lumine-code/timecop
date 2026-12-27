@@ -70,10 +70,31 @@
 
   .timing {
     margin-bottom: var(--ui-spacing);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &.subphase {
+      padding-inline-start: var(--ui-spacing);
+      color: var(--text-color-subtle);
+    }
+
+    .inline-block:first-child {
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   .timing:last-child {
     margin-bottom: 0;
+  }
+
+  .timing-note {
+    margin-top: var(--ui-spacing);
+    line-height: 1.5;
+    color: var(--text-color-subtle);
   }
 
   .list-item {

@@ -1,6 +1,16 @@
 /** @jsx etch.dom */
 const etch = require("@lumine-code/etch");
 
+const counters = [
+  ["babelCompileCount", "JavaScript files compiled"],
+  ["javascriptHits", "JavaScript cache hits"],
+  ["typescriptCompileCount", "TypeScript files compiled"],
+  ["typescriptHits", "TypeScript cache hits"],
+  ["analysisHits", "Module analysis cache hits"],
+  ["analysisMisses", "Module analysis cache misses"],
+  ["v8Enabled", "V8 bytecode cache"],
+];
+
 module.exports = class CachePanelView {
   constructor() {
     etch.initialize(this);
@@ -18,18 +28,15 @@ module.exports = class CachePanelView {
         <div className="inset-panel">
           <div className="panel-heading">Compile Cache</div>
           <div className="panel-body padded">
-            <div className="timing">
-              <span className="inline-block">JavaScript files compiled</span>
-              <span className="inline-block" ref="babelCompileCount">
-                Loading…
-              </span>
-            </div>
-
-            <div className="timing">
-              <span className="inline-block">Typescript files compiled</span>
-              <span className="inline-block" ref="typescriptCompileCount">
-                Loading…
-              </span>
+            {counters.map(([key, label]) => (
+              <div className="timing">
+                <span className="inline-block">{label}</span>
+                <span className="inline-block highlight-info" ref={key} />
+              </div>
+            ))}
+            <div className="timing-note">
+              File counts include JSX and TSX. Module analysis checks the syntax of a file before
+              loading it.
             </div>
           </div>
         </div>
@@ -37,13 +44,20 @@ module.exports = class CachePanelView {
     );
   }
 
-  populate() {
+  populate(modules = lumine.runtime.getModuleCacheStats?.()) {
     const stats = lumine.runtime.getCompileCacheStats();
-    this.refs.babelCompileCount.classList.add("highlight-info");
-    this.refs.babelCompileCount.textContent =
-      (stats[".js"]?.misses ?? 0) + (stats[".jsx"]?.misses ?? 0);
-    this.refs.typescriptCompileCount.classList.add("highlight-info");
-    this.refs.typescriptCompileCount.textContent =
-      (stats[".ts"]?.misses ?? 0) + (stats[".tsx"]?.misses ?? 0);
+    const values = {
+      babelCompileCount: (stats[".js"]?.misses ?? 0) + (stats[".jsx"]?.misses ?? 0),
+      javascriptHits: (stats[".js"]?.hits ?? 0) + (stats[".jsx"]?.hits ?? 0),
+      typescriptCompileCount: (stats[".ts"]?.misses ?? 0) + (stats[".tsx"]?.misses ?? 0),
+      typescriptHits: (stats[".ts"]?.hits ?? 0) + (stats[".tsx"]?.hits ?? 0),
+      analysisHits: modules?.analysisHits,
+      analysisMisses: modules?.analysisMisses,
+      v8Enabled: modules?.v8Enabled == null ? null : modules.v8Enabled ? "Enabled" : "Disabled",
+    };
+    for (const [key, value] of Object.entries(values)) {
+      this.refs[key].parentElement.hidden = value == null;
+      this.refs[key].textContent = value ?? "";
+    }
   }
 };

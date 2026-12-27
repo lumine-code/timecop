@@ -3,6 +3,19 @@ const { CompositeDisposable } = require("lumine");
 const etch = require("@lumine-code/etch");
 const normalizeDuration = require("./timing");
 
+const phases = [
+  { key: "coreLoad", label: "Renderer core" },
+  { key: "packageLoad", label: "Package loading" },
+  { key: "packageDiscovery", label: "Including discovery", parent: "packageLoad" },
+  { key: "packageActivation", label: "Package activation" },
+  {
+    key: "packageActivationSync",
+    label: "Including synchronous work",
+    parent: "packageActivation",
+  },
+  { key: "restore", label: "Restore" },
+];
+
 module.exports = class WindowPanelView {
   constructor() {
     this.destroyed = false;
@@ -26,9 +39,7 @@ module.exports = class WindowPanelView {
       }),
     );
 
-    // A view restored into a window is built while that window is still
-    // loading, so every one of these timings is waited for rather than read
-    // now — the window load time is the last of them to be recorded.
+    // A restored view can precede both window readiness and package readiness.
     lumine.window.whenLoaded().then(() => {
       if (!this.destroyed) this.populate();
     });
@@ -62,6 +73,15 @@ module.exports = class WindowPanelView {
               </span>
             </div>
 
+            <div ref="phases" hidden>
+              {phases.map(({ key, label, parent }) => (
+                <div className={parent ? "timing subphase" : "timing"}>
+                  <span className="inline-block">{label}</span>
+                  <span className="inline-block" ref={key} />
+                </div>
+              ))}
+            </div>
+
             <div ref="deserializeTimings">
               <div className="timing" ref="projectTiming">
                 <span className="inline-block">Project load time</span>
@@ -77,18 +97,22 @@ module.exports = class WindowPanelView {
                 </span>
               </div>
             </div>
+            <div className="timing-note" ref="overlap" hidden>
+              Package activation and restore can overlap.
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  populate() {
-    const time = normalizeDuration(lumine.window.getLoadTime());
+  populate(timings = lumine.window.getStartupTimings?.()) {
+    this.populatePhases(timings);
+    const time = normalizeDuration(timings?.windowLoadTime ?? lumine.window.getLoadTime());
     this.refs.windowLoadTime.classList.add(this.getHighlightClass(time));
     this.refs.windowLoadTime.textContent = `${time}ms`;
 
-    const shellLoadTime = lumine.runtime.getShellLoadTime();
+    const shellLoadTime = timings?.shellLoadTime ?? lumine.runtime.getShellLoadTime();
     if (shellLoadTime != null) {
       const duration = normalizeDuration(shellLoadTime);
       this.refs.shellLoadTime.classList.add(this.getHighlightClass(duration));
@@ -108,6 +132,24 @@ module.exports = class WindowPanelView {
     } else {
       this.refs.deserializeTimings.style.display = "none";
     }
+  }
+
+  populatePhases(timings) {
+    let visible = false;
+    for (const { key, parent } of phases) {
+      const value = timings?.[key];
+      const show = Number.isFinite(value) && (!parent || Number.isFinite(timings[parent]));
+      const span = this.refs[key];
+      span.parentElement.hidden = !show;
+      if (show) {
+        visible = true;
+        span.className = `inline-block ${this.getHighlightClass(value)}`;
+        span.textContent = `${value}ms`;
+      }
+    }
+    this.refs.phases.hidden = !visible;
+    this.refs.overlap.hidden =
+      !Number.isFinite(timings?.packageActivation) || !Number.isFinite(timings?.restore);
   }
 
   getHighlightClass(time) {

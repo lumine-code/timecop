@@ -26,7 +26,6 @@ module.exports = class TimecopView {
     this.disposables = new CompositeDisposable();
     etch.initialize(this);
     this.disposables.add(lumine.scrollbars.bindNavigation(this.element, { wheel: true }));
-    this.refs.cacheLoadingPanel.populate();
     if (lumine.packages.hasLoadedInitialPackages()) {
       this.populateLoadingViews();
     } else {
@@ -38,8 +37,15 @@ module.exports = class TimecopView {
     if (lumine.packages.hasActivatedInitialPackages()) {
       this.populateActivationViews();
     } else {
+      this.refs.cacheLoadingPanel.populate();
       this.disposables.add(
-        lumine.packages.onDidActivateInitialPackages(() => this.populateActivationViews()),
+        lumine.packages.onDidActivateInitialPackages(() => {
+          this.populateActivationViews();
+          // A window can finish loading before the last package resource is ready.
+          if (lumine.window.getLoadTime() != null) {
+            this.refs.windowLoadingPanel.populatePhases(lumine.window.getStartupTimings?.());
+          }
+        }),
       );
     }
   }
@@ -84,6 +90,7 @@ module.exports = class TimecopView {
   }
 
   populateActivationViews() {
+    this.refs.cacheLoadingPanel.populate();
     this.showActivePackages();
     this.showActiveThemes();
   }
@@ -105,7 +112,7 @@ module.exports = class TimecopView {
     const { time, count, packages } = this.getSlowPackages(loaded, "loadTime");
     this.refs.packageLoadingPanel.addPackages(packages, "loadTime");
     this.refs.packageLoadingPanel.refs.summary.textContent =
-      `Loaded ${count} packages in ${time}ms.\n` +
+      `Load times total ${time}ms across ${pluralize(count, "package")}.\n` +
       `${pluralize(packages.length, "package")} took longer than 5ms to load.`;
   }
 
@@ -114,12 +121,16 @@ module.exports = class TimecopView {
       lumine.packages.getActivePackages().filter((pack) => pack.getType() !== "theme"),
       "activateTime",
     );
-    const batchTime = lumine.packages.initialPackagesActivationTime;
-    const totalTime = batchTime == null ? time : normalizeDuration(batchTime);
+    const batchTime =
+      lumine.window.getStartupTimings?.()?.packageActivation ??
+      lumine.packages.initialPackagesActivationTime;
+    const summary =
+      batchTime == null
+        ? `Activation times total ${time}ms across ${pluralize(count, "package")}.`
+        : `Activated ${pluralize(count, "package")} in ${normalizeDuration(batchTime)}ms.`;
     this.refs.packageActivationPanel.addPackages(packages, "activateTime");
     this.refs.packageActivationPanel.refs.summary.textContent =
-      `Activated ${count} packages in ${totalTime}ms.\n` +
-      `${pluralize(packages.length, "package")} took longer than 5ms to activate.`;
+      `${summary}\n` + `${pluralize(packages.length, "package")} took longer than 5ms to activate.`;
   }
 
   showLoadedThemes() {

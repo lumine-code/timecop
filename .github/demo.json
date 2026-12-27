@@ -1,9 +1,9 @@
 {
   "title": "timecop",
   "description": "The timecop view in Lumine.",
-  "recordedOn": "2026-10-30",
-  "sourceRevision": "91a82e0e7c0994768be61ccb109ada274332976e",
-  "themeSourceRevision": "130cea8d32452c7348a9f6f378cfe7d73e70b0fe",
+  "recordedOn": "2026-12-27",
+  "sourceRevision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
+  "themeSourceRevision": "5f06f72993aa45eb722217274fb2bb1d10b84cf6",
   "mode": "normal",
   "fontSettings": "default",
   "scenario": "demo.js",
@@ -11,8 +11,8 @@
   "environment": {
     "platform": "win32",
     "arch": "x64",
-    "electron": "45.0.0",
-    "chrome": "156.0.8078.48",
+    "electron": "45.8.2",
+    "chrome": "156.0.8078.159",
     "devicePixelRatio": 1,
     "locale": "en-GB",
     "fontFamily": "Fira Code, Menlo, DejaVu Sans Mono, Consolas, monospace",
@@ -21,280 +21,280 @@
   },
   "viewport": { "width": 1100, "height": 760 },
   "cornerRadius": 10,
-  "privacy": { "version": 1, "location": "neutral", "textChecked": true },
+  "privacy": { "version": 1, "location": "local-scratch", "textChecked": true },
   "sources": {
     "editor": {
-      "revision": "760329498d85e1294191a073d8a34a1706f4d14b",
-      "dirty": false,
-      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      "revision": "42385209429deee6d7c64dbca1f1bd0de64a3750",
+      "dirty": true,
+      "workingTreeHash": "9152c63b11f201ef2decde47b1c40fbb22f6a310a63669826981010016daa68c"
     },
     "package": {
-      "revision": "91a82e0e7c0994768be61ccb109ada274332976e",
+      "revision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "timecop": {
-      "revision": "91a82e0e7c0994768be61ccb109ada274332976e",
+      "revision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "about": {
-      "revision": "f02e12094c7f7f7503be7c6b124f544c79263a9b",
+      "revision": "b95d529a57370cccbfb621d50d61b925ea211629",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "background-tips": {
-      "revision": "5b826c4678154fefd7c0a5f673d7523e457af0b7",
+      "revision": "a29854336a1703bffb1d4ac4aa5c85189be69349",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "breadcrumbs": {
-      "revision": "ca95e0c1f366a7dd70616f436c17c9481f1bd31f",
+      "revision": "d5c2d159d8ffb9ced0df99aeae29133cac5a2041",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "command-palette": {
-      "revision": "e4092eebd64f71b934ad48a9bbe543e6f6adf884",
+      "revision": "4e7154dd8a8d49c9885eb5bd8c5217baf9e9f3fe",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "deprecation-cop": {
-      "revision": "8b91d7e5e872a71f7509992b60c1a92701d13d51",
+      "revision": "81bee4bd38c8b1c538d684b1c6eca159f8c42055",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "dev-live-reload": {
-      "revision": "02d1ec178f6a3ddcbe84ec6a4841e40b0359e849",
+      "revision": "b18767f446c1a8b743c2173284030cd1bd06112d",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "encoding-selector": {
-      "revision": "cd3aa038a7e3a0c463a9190f71a4abc1beb539b3",
+      "revision": "00f59f9c55995d39580951569cc65ddb1a9e2bc4",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
-    "git-diff": {
-      "revision": "0bf61b6661ba27e0f90ed1f5dd2094e35249bfce",
+    "git-chunk": {
+      "revision": "92e3e8fd760c63cbfc39a28f7606164d5cb090f7",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "go-to-line": {
-      "revision": "7d0a125d9630c3c7a12fbb20ec0979d973fc7c4a",
+      "revision": "a3bf04a6790cd109eb42a160c89794c4102f6b11",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "grammar-selector": {
-      "revision": "4f7ba124a7b55d55d17d479cae2d752d1cfe9d78",
+      "revision": "3881eb77671bcf10c1c91a9c27bc2304c2524647",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "incompatible-packages": {
-      "revision": "b68b8f71c4cd89ab3a569c66cf388731bc3631a8",
+      "revision": "10bf4357f70714cec2c5f7b6ab30a7f4d04ce2d9",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "keybinding-resolver": {
-      "revision": "cd43e9ca86f8d62f2db8f711911a42c97ada65c1",
+      "revision": "090f710a773629f9d65110d3115ae2e1ce02af9e",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-c": {
-      "revision": "2d09ea283c5cb1cfd9fa04f23d4c0b1205b091ee",
+      "revision": "31a053d506d2c2c8a58ecdb1a1d40d16d402c844",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-css": {
-      "revision": "6b7b89e632119fc602f0757081c4f078d06328d0",
+      "revision": "624a02d9c0ab51d1d9d4fedf02afe832ed04b1cb",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-csv": {
-      "revision": "7abdc6f06aeab61da125ffac2d3880acd864296f",
+      "revision": "d96db3e907cc02571495f3e17977590c34dcf219",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-diff": {
-      "revision": "7c413668916cb14cb46e91fe465c2457218bbcc5",
+      "revision": "eb8841df42f69f1b587f4dc1588cc30028f37215",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-gfm": {
-      "revision": "e2eca2b15d854161c670e5b8815ad48e636957b7",
+      "revision": "768500613c2a1e190666a409b1164332f3dd7f40",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-git": {
-      "revision": "3d3a639abf06fcd9574a75057ce109e63210ef8b",
+      "revision": "e12374a5335142e935a7c5e3d95d468657ef3779",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-html": {
-      "revision": "a7e620a517668d8e46a39fbced344bbb304e12a7",
+      "revision": "466cf8d57ff9d558b0f662642e42435ba8e37a71",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-hyperlink": {
-      "revision": "03ec30fd38ee531aa41a90130d8eece322ba0963",
+      "revision": "8cd1a3fb6a4abcddddaed96db1158e6f6ebf4d96",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-ipython": {
-      "revision": "aa582a52b51fa32240d36412abcca60fd0629583",
+      "revision": "4ed81d831dcbbe8f2c40279eda53aa6db2458be7",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-javascript": {
-      "revision": "bf635d04bbf9cf42239552df5455644c59b64b06",
+      "revision": "2168cda76695c114097af73e94463675e1ac8ccf",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-json": {
-      "revision": "e5e1da96992248d41fad70d2667da4e57aa6fa9d",
+      "revision": "b404f420f5dea99048d07bb44904abd90ec9ea54",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-log": {
-      "revision": "326ef9201581d76efba5d05a160c6ecc654e294d",
+      "revision": "39f81c06a53638ac8a0b0b976b0fd64adee8b418",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-powershell": {
-      "revision": "6ed31a595716b3fe64fad9b31caedb77a99ce20e",
+      "revision": "dd253925285de95ac2466e77b4616b74374d12c9",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-python": {
-      "revision": "413b30e96e3bb63714958c3e3edeca338b0551aa",
+      "revision": "995cc0dc925301b8c7df89e42613f8909afd3048",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-regex": {
-      "revision": "3b69da21fc49671442998bc95a0050672694c9d7",
+      "revision": "2a7b269b54f7b254dfa998ed7b5b1478c9bde87d",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-shellscript": {
-      "revision": "d640fa9c50340b1ce2d7d67b75fd0c1a6e59cc2e",
+      "revision": "0a834950c953b090f519a9fa700267ecc9e8b5c3",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-source": {
-      "revision": "7fb4dd62a41aaec6a5122c6e51339e60c6b2b032",
+      "revision": "13fe3dea45396aa723df1824087f4f4e55edb1cf",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-sql": {
-      "revision": "e54209763701ec8cbc6f4eb508de9069d743af0e",
+      "revision": "aecfdad2b16f2ec8d830b849a1fcd747a24346f0",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-text": {
-      "revision": "d64e4a2f0dd6f177148513f927fddec588d37669",
+      "revision": "5ca341bb7193f354f2727829bf1e55f1e4a91007",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-todo": {
-      "revision": "1dbc7d8be27b0b273c7aa46b73d6d463757c7c31",
+      "revision": "d0828dcd68fd868a3ae37a9e248437688c62c53c",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-toml": {
-      "revision": "6e29e4ac7ec35301e161765aa2d7cba844fa3f79",
+      "revision": "05bbd1770101a65361f0e1d9bf3e8769f2ca60ba",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-typescript": {
-      "revision": "1270c17404d5f6fd43a86ad760c2102e0dff6226",
+      "revision": "d2ecfd8fffae2b4b2fd77085cf845c3a185e655d",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-xml": {
-      "revision": "0dc470ea089dc0ccc0e844fdae289cf2dee32b09",
+      "revision": "480578db119f18c15cb997c68c79d55af685f878",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "language-yaml": {
-      "revision": "952460e4fe892d8361c9b236d4bf1be27105a5fa",
+      "revision": "b445209acce2d8bc8434bac612880782b16bfeb5",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "launcher": {
-      "revision": "052dc2786b548598028164567929a7818995fa74",
+      "revision": "1e552d8d2114af23c4fcd6a9050ab308cc8d2039",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "line-ending": {
-      "revision": "b18de17984092836aa30930fc760a6d35f06785d",
+      "revision": "d8f1ebef4b231a4940808a20655682dbbab89cf2",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "lumine-updater": {
-      "revision": "8af3ccec532efe64f064c0a38edb4c7f3a5c6b75",
+      "revision": "a807139c3cfbf418991de7fe186772587f262ec8",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "metadata": {
-      "revision": "709dcaa0f28995f6d14ae9a3c09fc8147093ac50",
+      "revision": "046649eca7e774cc8b39e05ead947ad6ae565c88",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "notifications": {
-      "revision": "b3f6288191f15153e2c53b33152abe45f5b657bc",
+      "revision": "c6db65e61a411c2d06891b590bfd4e64213aa40f",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "one-theme": {
-      "revision": "130cea8d32452c7348a9f6f378cfe7d73e70b0fe",
+      "revision": "5f06f72993aa45eb722217274fb2bb1d10b84cf6",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "search-panel": {
-      "revision": "b8766bf32d8b171ca903b053473e3eede8d5c4e3",
-      "dirty": false,
-      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      "revision": "8844969d01c2b3310448df3eebecd574fac3d167",
+      "dirty": true,
+      "workingTreeHash": "c22a0215b2d71e8a96d90f4a0003c2bd670a5f0b49b552eef04a728146ab807f"
     },
     "settings-view": {
-      "revision": "89d1f6e16befae710f2467c011299edc5b259092",
+      "revision": "b3d2aa050f673a3a6b8252c9c4ecc469fada5c3a",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "snippets": {
-      "revision": "04a034092a1a94a5fa633ea27deb6d6f2a60a42f",
+      "revision": "4cb5a25e32bf3d329721a28a3ec6b155529543fa",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "status-bar": {
-      "revision": "b72fc1d7c451a76052102e3182c1a467ebc0cdc1",
+      "revision": "09ce0e9305a4f09ac3591014efdb8a1ff9ede835",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "styleguide": {
-      "revision": "68fdb9d0137acc4250a1e3f012d41652ae01c2ad",
-      "dirty": false,
-      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      "revision": "7e57068a6ccc1c81b7144d94a847c7ff5539d602",
+      "dirty": true,
+      "workingTreeHash": "7180ad838e6942db2e316bc855ce45a709bee74fd23aea149b0108c0fed0cc5a"
     },
     "tabs": {
-      "revision": "8877a6c31eab7c6406aad7509372b7a16f4508bf",
+      "revision": "04d756c161db5fff82a819a1a27927505c8ab0a9",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "title-bar": {
-      "revision": "ff2b867c23dce3ebc6b7229af2706bfa44cfe822",
+      "revision": "3cb7652f3140a01875f0a6e40507492b21374129",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "tree-view": {
-      "revision": "dbfcbfc0eeff05d18253e43b6610307facd32b04",
+      "revision": "b4a189d9cd4a92d1af590556807cef1b62192afa",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "whitespace": {
-      "revision": "52e0398553e630ef0bb8b6a4d57b71ce0aa418ad",
+      "revision": "db63ea7653156134d62ba2fb51f98d193b1207dd",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "window-title": {
-      "revision": "55c79de0ce72a58afbc7484f32f4d685e902f22d",
+      "revision": "4f5532d8c7b4e38002c387acd0163cff64cd7db5",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -311,7 +311,7 @@
       "label": "The timecop view in Lumine.",
       "width": 1100,
       "height": 760,
-      "sha256": "e443d22b6e5dcdfb0344cf1029169443f7eb037781da4345f510176c8ef5f404"
+      "sha256": "f2fc24fcb2e2c5e3d31b5668c22f0ecdb0dfd35db48214df4a8b7dffed296645"
     }
   ]
 }

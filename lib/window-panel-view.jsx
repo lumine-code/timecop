@@ -58,7 +58,7 @@ module.exports = class WindowPanelView {
       <div className="tool-panel padded package-panel">
         <div className="inset-panel">
           <div className="panel-heading">Startup Time</div>
-          <div className="panel-body padded">
+          <div className="panel-body padded timing-list">
             <div className="timing" ref="shellTiming">
               <span className="inline-block">Shell load time</span>
               <span className="inline-block" ref="shellLoadTime">
@@ -73,7 +73,7 @@ module.exports = class WindowPanelView {
               </span>
             </div>
 
-            <div ref="phases" hidden>
+            <div className="timing-list" ref="phases" hidden>
               {phases.map(({ key, label, parent }) => (
                 <div className={parent ? "timing subphase" : "timing"}>
                   <span className="inline-block">{label}</span>
@@ -82,7 +82,7 @@ module.exports = class WindowPanelView {
               ))}
             </div>
 
-            <div ref="deserializeTimings">
+            <div className="timing-list" ref="deserializeTimings">
               <div className="timing" ref="projectTiming">
                 <span className="inline-block">Project load time</span>
                 <span className="inline-block" ref="projectLoadTime">

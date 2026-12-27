@@ -354,6 +354,23 @@ describe("Timecop", () => {
       assert.equal(windowPanel.refs.workspaceLoadTime.textContent, "30ms");
     });
 
+    it("keeps the normal row gap between Restore and the restored project timings", async () => {
+      globalThis.attachToDOM(lumine.workspace.getElement());
+      lumine.deserializeTimings = { project: 20, workspace: 30 };
+      const panel = await openWindowPanel();
+      panel.element.style.setProperty("--ui-spacing", "10px");
+      panel.populate({ windowLoadTime: 500, packageActivation: 80, restore: 70 });
+
+      const { restore, projectTiming, workspaceTiming, windowTiming } = panel.refs;
+      const gap = (above, below) =>
+        below.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+      assert.equal(gap(projectTiming, workspaceTiming), 10);
+      assert.equal(gap(restore.parentElement, projectTiming), 10);
+
+      panel.populatePhases(null);
+      assert.equal(gap(windowTiming, projectTiming), 10);
+    });
+
     it("does not render non-finite deserialize timings", async () => {
       lumine.deserializeTimings = { project: Number.NaN, workspace: Number.NaN };
 

@@ -68,9 +68,13 @@
     }
   }
 
-  .timing {
-    margin-bottom: var(--ui-spacing);
+  .timing-list:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-spacing);
+  }
 
+  .timing {
     &[hidden] {
       display: none;
     }
@@ -87,12 +91,7 @@
     }
   }
 
-  .timing:last-child {
-    margin-bottom: 0;
-  }
-
   .timing-note {
-    margin-top: var(--ui-spacing);
     line-height: 1.5;
     color: var(--text-color-subtle);
   }

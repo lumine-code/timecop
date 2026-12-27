@@ -2,7 +2,7 @@
   "title": "timecop",
   "description": "The timecop view in Lumine.",
   "recordedOn": "2026-12-27",
-  "sourceRevision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
+  "sourceRevision": "fd822eb0a30ff6dc4e7f2e6bb6f74a8726299326",
   "themeSourceRevision": "5f06f72993aa45eb722217274fb2bb1d10b84cf6",
   "mode": "normal",
   "fontSettings": "default",
@@ -24,17 +24,17 @@
   "privacy": { "version": 1, "location": "local-scratch", "textChecked": true },
   "sources": {
     "editor": {
-      "revision": "42385209429deee6d7c64dbca1f1bd0de64a3750",
-      "dirty": true,
-      "workingTreeHash": "9152c63b11f201ef2decde47b1c40fbb22f6a310a63669826981010016daa68c"
+      "revision": "0879e7c5940aa00b8d94cf47b842d21b8fa204a2",
+      "dirty": false,
+      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "package": {
-      "revision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
+      "revision": "fd822eb0a30ff6dc4e7f2e6bb6f74a8726299326",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "timecop": {
-      "revision": "1a8420f38a586e7cc46c5255e947257e56a4d0a3",
+      "revision": "fd822eb0a30ff6dc4e7f2e6bb6f74a8726299326",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
@@ -249,9 +249,9 @@
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "search-panel": {
-      "revision": "8844969d01c2b3310448df3eebecd574fac3d167",
-      "dirty": true,
-      "workingTreeHash": "c22a0215b2d71e8a96d90f4a0003c2bd670a5f0b49b552eef04a728146ab807f"
+      "revision": "acb0fefc5082d42d77ede193d8426d313c48ec94",
+      "dirty": false,
+      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "settings-view": {
       "revision": "b3d2aa050f673a3a6b8252c9c4ecc469fada5c3a",
@@ -259,7 +259,7 @@
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "snippets": {
-      "revision": "4cb5a25e32bf3d329721a28a3ec6b155529543fa",
+      "revision": "63cc158a49eb05a35a0707962cc530148e4b49c7",
       "dirty": false,
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
@@ -269,9 +269,9 @@
       "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "styleguide": {
-      "revision": "7e57068a6ccc1c81b7144d94a847c7ff5539d602",
+      "revision": "31301e0ad55f0c5c305ed0d26efa8ba6b134871a",
       "dirty": true,
-      "workingTreeHash": "7180ad838e6942db2e316bc855ce45a709bee74fd23aea149b0108c0fed0cc5a"
+      "workingTreeHash": "1fba294e3ac81eaf40ca335db2a86a14222524734f1da07f285e16152711b055"
     },
     "tabs": {
       "revision": "04d756c161db5fff82a819a1a27927505c8ab0a9",
@@ -311,7 +311,7 @@
       "label": "The timecop view in Lumine.",
       "width": 1100,
       "height": 760,
-      "sha256": "f2fc24fcb2e2c5e3d31b5668c22f0ecdb0dfd35db48214df4a8b7dffed296645"
+      "sha256": "bd8a7c18eff2a0209710d67baa16b561f7b77977295994e449ef5a90bfd00008"
     }
   ]
 }
